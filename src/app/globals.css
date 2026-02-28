@@ -1,26 +1,487 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ===========================================
+   Watchlist dApp - Coffee Theme Global Styles
+   A warm, cozy coffee-inspired design
+   =========================================== */
+
+/* Dark theme (default) - Rich espresso tones */
+:root,
+.dark {
+  --background: #1a1512;
+  --foreground: #f5ebe0;
+  --background-secondary: #2d2420;
+  --background-tertiary: #3d322a;
+  --border-color: #5c4a3d;
+  --text-primary: #f5ebe0;
+  --text-secondary: #c4a882;
+  --text-muted: #8b7355;
+  --accent-primary: #c49a6c;
+  --accent-secondary: #e6b17e;
+  --accent-tertiary: #8b5a2b;
+  --card-bg: rgba(45, 36, 32, 0.7);
+  --nav-bg: rgba(26, 21, 18, 0.95);
+  --success: #7cb342;
+  --warning: #f9a825;
+  --error: #e57373;
+  --info: #64b5f6;
+}
+
+/* Light theme - Creamy latte tones */
+.light {
+  --background: #fdf8f3;
+  --foreground: #3d2c1e;
+  --background-secondary: #fff9f0;
+  --background-tertiary: #f5ebe0;
+  --border-color: #e0d4c8;
+  --text-primary: #3d2c1e;
+  --text-secondary: #6b5344;
+  --text-muted: #9a8578;
+  --accent-primary: #a67c52;
+  --accent-secondary: #c49a6c;
+  --accent-tertiary: #d4a574;
+  --card-bg: rgba(255, 255, 255, 0.9);
+  --nav-bg: rgba(253, 248, 243, 0.95);
+  --success: #558b2f;
+  --warning: #f57f17;
+  --error: #c62828;
+  --info: #1976d2;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-border: var(--border-color);
+  --color-muted: var(--text-muted);
+  --color-muted-foreground: var(--text-secondary);
+  --color-primary: var(--accent-primary);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
+
+/* ===========================================
+   Custom Scrollbar - Coffee themed
+   =========================================== */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(92, 74, 61, 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent-primary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-secondary);
+}
+
+/* Hide scrollbar for horizontal scroll containers */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* ===========================================
+   Gradient Text - Coffee gradient
+   =========================================== */
+.gradient-text {
+  background: linear-gradient(135deg, var(--accent-secondary), var(--accent-primary), var(--accent-tertiary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ===========================================
+   Card Hover Effects
+   =========================================== */
+.card-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 40px rgba(196, 154, 108, 0.2);
+}
+
+/* ===========================================
+   Glassmorphism - Coffee glass
+   =========================================== */
+.glass {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(196, 154, 108, 0.2);
+}
+
+/* ===========================================
+   Loading Animations
+   =========================================== */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(45, 36, 32, 0.5) 25%,
+    rgba(61, 50, 42, 0.5) 50%,
+    rgba(45, 36, 32, 0.5) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* ===========================================
+   Pulse Animation for Blockchain Status
+   =========================================== */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.8);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.3);
+    opacity: 0;
+  }
+}
+
+.pulse-ring::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  animation: pulse-ring 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* ===========================================
+   Movie Card Poster Gradient Overlay
+   =========================================== */
+.poster-overlay {
+  background: linear-gradient(
+    to top,
+    rgba(26, 21, 18, 0.95) 0%,
+    rgba(26, 21, 18, 0.6) 30%,
+    transparent 60%
+  );
+}
+
+/* ===========================================
+   Badge Glow Effect - Coffee glow
+   =========================================== */
+.badge-glow {
+  box-shadow: 0 0 20px rgba(196, 154, 108, 0.4),
+              0 0 40px rgba(196, 154, 108, 0.2),
+              0 0 60px rgba(196, 154, 108, 0.1);
+}
+
+.badge-glow-earned {
+  box-shadow: 0 0 20px rgba(124, 179, 66, 0.4),
+              0 0 40px rgba(124, 179, 66, 0.2);
+}
+
+/* ===========================================
+   Button Gradient - Coffee gradient
+   =========================================== */
+.btn-gradient {
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  transition: all 0.3s ease;
+}
+
+.btn-gradient:hover {
+  background: linear-gradient(135deg, var(--accent-secondary), var(--accent-primary));
+  transform: translateY(-1px);
+  box-shadow: 0 4px 15px rgba(196, 154, 108, 0.4);
+}
+
+/* ===========================================
+   Focus Styles
+   =========================================== */
+.focus-ring:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--accent-primary);
+}
+
+/* ===========================================
+   Selection Style
+   =========================================== */
+::selection {
+  background: rgba(196, 154, 108, 0.4);
+  color: var(--text-primary);
+}
+
+/* ===========================================
+   Link Underline Animation
+   =========================================== */
+.link-underline {
+  position: relative;
+}
+
+.link-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(to right, var(--accent-primary), var(--accent-secondary));
+  transition: width 0.3s ease;
+}
+
+.link-underline:hover::after {
+  width: 100%;
+}
+
+/* ===========================================
+   Responsive Text
+   =========================================== */
+.text-responsive {
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+}
+
+.heading-responsive {
+  font-size: clamp(1.5rem, 5vw, 3rem);
+}
+
+/* ===========================================
+   NFT Badge Flip Card
+   =========================================== */
+.flip-card {
+  perspective: 1000px;
+}
+
+.flip-card-inner {
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+
+.flip-card:hover .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+  backface-visibility: hidden;
+}
+
+.flip-card-back {
+  transform: rotateY(180deg);
+}
+
+/* ===========================================
+   Toast Notification Animations
+   =========================================== */
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideOut {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+.toast-enter {
+  animation: slideIn 0.3s ease forwards;
+}
+
+.toast-exit {
+  animation: slideOut 0.3s ease forwards;
+}
+
+/* ===========================================
+   Theme-aware utility classes
+   =========================================== */
+.bg-theme {
+  background-color: var(--background);
+}
+
+.bg-theme-secondary {
+  background-color: var(--background-secondary);
+}
+
+.bg-theme-tertiary {
+  background-color: var(--background-tertiary);
+}
+
+.bg-theme-card {
+  background: var(--card-bg);
+}
+
+.bg-theme-nav {
+  background: var(--nav-bg);
+}
+
+.text-theme {
+  color: var(--text-primary);
+}
+
+.text-theme-secondary {
+  color: var(--text-secondary);
+}
+
+.text-theme-muted {
+  color: var(--text-muted);
+}
+
+.border-theme {
+  border-color: var(--border-color);
+}
+
+.text-accent {
+  color: var(--accent-primary);
+}
+
+.text-accent-secondary {
+  color: var(--accent-secondary);
+}
+
+.bg-accent {
+  background-color: var(--accent-primary);
+}
+
+.border-accent {
+  border-color: var(--accent-primary);
+}
+
+/* ===========================================
+   Light mode specific adjustments
+   =========================================== */
+.light ::-webkit-scrollbar-track {
+  background: rgba(224, 212, 200, 0.5);
+}
+
+.light ::-webkit-scrollbar-thumb {
+  background: var(--accent-primary);
+}
+
+.light ::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-tertiary);
+}
+
+.light .glass {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(166, 124, 82, 0.2);
+}
+
+.light .shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(245, 235, 224, 0.5) 25%,
+    rgba(224, 212, 200, 0.5) 50%,
+    rgba(245, 235, 224, 0.5) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+.light .poster-overlay {
+  background: linear-gradient(
+    to top,
+    rgba(61, 44, 30, 0.95) 0%,
+    rgba(61, 44, 30, 0.6) 30%,
+    transparent 60%
+  );
+}
+
+/* ===========================================
+   Coffee-specific decorative elements
+   =========================================== */
+.coffee-ring {
+  position: relative;
+}
+
+.coffee-ring::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 2px dashed var(--accent-primary);
+  opacity: 0.3;
+}
+
+/* Warm gradient backgrounds */
+.bg-warm-gradient {
+  background: linear-gradient(135deg, 
+    rgba(196, 154, 108, 0.1) 0%, 
+    rgba(139, 90, 43, 0.1) 50%,
+    rgba(196, 154, 108, 0.1) 100%
+  );
+}
+
+.bg-warm-radial {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(196, 154, 108, 0.15) 0%,
+    transparent 70%
+  );
+}
+
+/* Steam animation for coffee theme */
+@keyframes steam {
+  0% {
+    transform: translateY(0) scaleX(1);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translateY(-10px) scaleX(1.2);
+    opacity: 0.2;
+  }
+  100% {
+    transform: translateY(-20px) scaleX(0.8);
+    opacity: 0;
+  }
+}
+
+.steam {
+  animation: steam 2s ease-out infinite;
+}
+
+/* Cozy shadow effect */
+.shadow-cozy {
+  box-shadow: 
+    0 4px 6px -1px rgba(139, 90, 43, 0.1),
+    0 2px 4px -1px rgba(139, 90, 43, 0.06);
+}
+
+.shadow-cozy-lg {
+  box-shadow: 
+    0 10px 15px -3px rgba(139, 90, 43, 0.1),
+    0 4px 6px -2px rgba(139, 90, 43, 0.05);
+}
+

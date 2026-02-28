@@ -1,0 +1,9 @@
+{
+  "network": "sepolia",
+  "deployer": "0xb527dFBCa5E9E8F5cE6304A42ad46d107bF7dbde",
+  "timestamp": "2025-12-03T10:38:52.171Z",
+  "contracts": {
+    "WatchlistRegistry": "0x4D6e50aB83704f274Cd4D0bF3424679B87380D2e",
+    "AchievementBadge": "0xE139a8b5391f159Bb40e6dB9C41B457C1541E1f5"
+  }
+}
